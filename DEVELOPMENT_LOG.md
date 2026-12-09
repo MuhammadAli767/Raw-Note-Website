@@ -446,8 +446,10 @@ Date: 2026-12-10 PKT.
 Files Modified: DEVELOPMENT_LOG.md. Initialized local Git metadata on `main` and configured `origin` for `MuhammadAli767/Raw-Note-Website`.
 Technical Decisions: Include the full application, migrations, tests, documentation and static assets. Keep local `.env`, build output, database data and runtime tools outside the Git index. Use the requested author name Muhammad Ali Sheikh and the verified GitHub account's numeric no-reply address for attribution.
 Checks: GitHub's public user endpoint confirmed the requested account. The existing deploy guide requires a separate hosted PostgreSQL database and production environment variables. The local demo database remains local.
-Status: In progress. GitHub push and Vercel deployment are pending account access and deployment setup.
-Next Step: Verify the initial commit and remote `main`, then link Vercel, configure hosted PostgreSQL and smoke-test the deployed application.
+GitHub Results: Committed 108 project files as Muhammad Ali Sheikh (`8100318`). Verified `.env`, dependencies, build output and demo tools were ignored. The first authenticated push timed out with HTTP 408. Retried over HTTP/1.1 with a larger per-command POST buffer, then confirmed that `origin/main` matched the local commit.
+Vercel Progress: The latest Windows CLI binary download timed out. Started the CLI's documented JavaScript fallback for authentication. No Vercel project or database changes have been verified.
+Status: GitHub publication complete. Vercel deployment in progress.
+Next Step: Authenticate and link Vercel, provision hosted PostgreSQL, then verify the deployed application.
 
 ## 2. Features Completed
 
