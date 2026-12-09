@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: rawnote
+      POSTGRES_USER: rawnote
+      POSTGRES_PASSWORD: rawnote_local
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - raw_note_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rawnote -d rawnote"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  raw_note_data:

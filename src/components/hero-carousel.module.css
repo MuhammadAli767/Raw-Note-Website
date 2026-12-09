@@ -1,0 +1,147 @@
+.carousel {
+  --control-height: 72px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(34rem, calc(100svh - 6.5rem), 47rem);
+  overflow: hidden;
+  background-color: var(--hero-tone);
+  transition: background-color 650ms ease;
+  touch-action: pan-y pinch-zoom;
+}
+.stage { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
+.scene {
+  position: absolute;
+  inset: 0;
+  background-color: var(--scene-tone);
+  opacity: 0;
+  transform: translateX(var(--hero-offset));
+  transition: opacity 680ms cubic-bezier(.25,.7,.25,1), transform 850ms cubic-bezier(.25,.7,.25,1);
+}
+.scene[data-active="true"] { z-index: 1; opacity: 1; transform: translateX(0); }
+.scenePicture {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, max(76%, 920px));
+  overflow: hidden;
+}
+.sceneImage { object-fit: cover; object-position: right center; }
+.scenePicture[data-wide="false"] { width: min(55%, 780px); }
+.scenePicture[data-wide="false"] .sceneImage { padding: 1.75rem 4vw 4rem; object-fit: contain; object-position: center; }
+.scene[data-active="true"] .sceneImage { animation: cameraDrift 6s ease-out both; }
+.motes { position: absolute; inset: 0; pointer-events: none; }
+.motes i {
+  position: absolute;
+  left: 59%;
+  top: 68%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  color: var(--scene-accent);
+  background-color: currentColor;
+  box-shadow: 0 0 11px 2px currentColor;
+  opacity: 0;
+}
+.motes i:nth-child(2) { left: 88%; top: 58%; width: 2px; height: 2px; animation-delay: -1.8s; }
+.motes i:nth-child(3) { left: 80%; top: 26%; animation-delay: -3.7s; }
+.scene[data-active="true"] .motes i { animation-name: moteDrift; animation-duration: 5.8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.carousel[data-playing="false"] .sceneImage,
+.carousel[data-playing="false"] .motes i { animation-play-state: paused; }
+
+.main { display: grid; align-items: center; padding-block: 3rem; }
+.copy { display: grid; justify-items: start; gap: 23px; width: min(50vw, 730px); }
+.copy h1 { font-family: var(--body); color: var(--hero-accent); font-weight: 650; line-height: 1.4; transition: color 500ms; }
+.caption { width: 100%; min-height: 8.8em; display: flex; align-items: center; }
+.captionReveal { animation: captionIn 580ms cubic-bezier(.22,.75,.27,1) both; }
+.caption h2 {
+  font-size: clamp(3.45rem, 8.2vw, 8.1rem);
+  line-height: .86;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.family { font-size: .7rem; font-weight: 650; letter-spacing: .19em; text-transform: uppercase; color: var(--hero-accent); margin-top: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions :global(.button-primary) { background-color: var(--hero-accent); color: #17110c; }
+.actions :global(.button-primary):hover { background-color: var(--ink); }
+.actions :global(.button-outline) { background-color: rgba(8,7,7,.24); border-color: color-mix(in srgb, var(--hero-accent), transparent 45%); }
+.controlBar { align-self: end; border-top: 1px solid rgba(245,241,233,.14); background-color: rgba(11,9,8,.64); }
+.controls { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: 12px; min-height: var(--control-height); }
+.count { display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .11em; font-size: .67rem; }
+.count strong { color: var(--hero-accent); font-size: .94rem; }
+.count span { opacity: .65; }
+.selectors { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding-block: 9px; }
+.selector {
+  position: relative;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 60px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(245,241,233,.25);
+  border-radius: 4px;
+  background: #100e0c;
+  transition: border-color 200ms, box-shadow 200ms;
+}
+.selector img { object-fit: cover; object-position: center 42%; opacity: .78; transition: opacity 200ms; }
+.selector:hover { border-color: var(--ink); }
+.selector[aria-current="true"] { border-color: var(--hero-accent); box-shadow: 0 0 0 1px var(--hero-accent); }
+.selector:hover img, .selector[aria-current="true"] img { opacity: 1; }
+.arrows { display: flex; gap: 5px; justify-self: end; }
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(245,241,233,.19);
+  border-radius: 50%;
+  background: rgba(12,11,10,.4);
+  color: var(--ink);
+  transition: color 200ms, border-color 200ms;
+}
+.arrows button:hover { color: var(--hero-accent); border-color: var(--hero-accent); }
+
+@keyframes cameraDrift {
+  from { transform: scale(1); }
+  to { transform: scale(1.032) translate(-.45%, -.65%); }
+}
+@keyframes moteDrift {
+  0%, 100% { opacity: .16; transform: translate(0, 8px); }
+  45% { opacity: .85; transform: translate(11px, -16px); }
+}
+@keyframes captionIn {
+  from { opacity: .4; transform: translateX(var(--hero-offset)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 740px) {
+  .carousel {
+    --control-height: 59px;
+    --art-height: clamp(19.5rem, 89vw, 28rem);
+    min-height: 0;
+  }
+  .stage { bottom: auto; height: var(--art-height); }
+  .scenePicture, .scenePicture[data-wide="false"] { width: 100%; }
+  .sceneImage { object-position: right center; }
+  .scenePicture[data-wide="false"] .sceneImage { padding: .75rem; }
+  .main { padding-block: calc(var(--art-height) + .65rem) 1.6rem; }
+  .copy { width: 100%; gap: 15px; }
+  .caption { min-height: 4em; }
+  .caption h2 { font-size: clamp(2.8rem, 13vw, 5.45rem); line-height: .89; }
+  .family { margin-top: 10px; }
+  .actions { gap: 7px; }
+  .actions :global(.button) { padding-inline: 12px; min-height: 44px; gap: 7px; }
+  .controls { grid-template-columns: 1fr auto; gap: 0 8px; padding-bottom: 8px; }
+  .count { gap: 4px; letter-spacing: .04em; }
+  .count strong { font-size: .76rem; }
+  .selectors { grid-column: 1 / -1; grid-row: 1; gap: 5px; }
+  .selector { width: clamp(34px, 10vw, 44px); height: 51px; }
+  .arrows { gap: 3px; }
+  .arrows button { width: 35px; height: 35px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel, .scene, .captionReveal, .sceneImage, .motes i { animation: none !important; transition: none !important; }
+}
+
+
